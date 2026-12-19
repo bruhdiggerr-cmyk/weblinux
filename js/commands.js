@@ -1,0 +1,221 @@
+/* =====================================================================
+ * 1. COMMAND REFERENCE REGISTRY
+ * ===================================================================== */
+const COMMAND_REF = [
+  { category: "Custom Commands", items: [
+    { cmd: "run iso", desc: "shows up a ui to choose an iso file to run" },
+    { cmd: "bootcustginux", desc: "boot custginux desktop environment" }
+  ]},
+  { category: "File & Directory Management", items: [
+    { cmd: "ls", desc: "list directory contents" },
+    { cmd: "cd", desc: "change the current directory" },
+    { cmd: "pwd", desc: "print the current working directory" },
+    { cmd: "mkdir", desc: "create a new directory" },
+    { cmd: "rmdir", desc: "remove an empty directory" },
+    { cmd: "rm", desc: "remove files or directories" },
+    { cmd: "cp", desc: "copy files and directories" },
+    { cmd: "mv", desc: "move or rename files and directories" },
+    { cmd: "touch", desc: "create an empty file or update timestamps" },
+    { cmd: "ln", desc: "create hard or symbolic links to files" },
+    { cmd: "find", desc: "search for files in a directory hierarchy" },
+    { cmd: "locate", desc: "find files quickly by name using a database" },
+    { cmd: "tree", desc: "display directories in a tree-like format" },
+    { cmd: "stat", desc: "display detailed file or filesystem status" },
+    { cmd: "basename", desc: "strip directory and suffix from filenames" },
+    { cmd: "dirname", desc: "strip last component from file name" }
+  ]},
+  { category: "File Viewing & Editing", items: [
+    { cmd: "cat", desc: "concatenate and display file contents" },
+    { cmd: "less", desc: "view file contents one page at a time" },
+    { cmd: "more", desc: "view file contents page by page (basic)" },
+    { cmd: "head", desc: "output the first part of files" },
+    { cmd: "tail", desc: "output the last part of files" },
+    { cmd: "nano", desc: "simple command-line text editor" },
+    { cmd: "vim", desc: "powerful modal text editor" },
+    { cmd: "vi", desc: "standard Unix text editor" },
+    { cmd: "nl", desc: "number lines of files" },
+    { cmd: "tac", desc: "concatenate and print files in reverse" },
+    { cmd: "diff", desc: "compare files line by line" },
+    { cmd: "cmp", desc: "compare two files byte by byte" },
+    { cmd: "comm", desc: "compare two sorted files line by line" }
+  ]},
+  { category: "Text Processing & Searching", items: [
+    { cmd: "grep", desc: "search text using patterns" },
+    { cmd: "egrep", desc: "grep with extended regular expressions" },
+    { cmd: "fgrep", desc: "grep for fixed strings" },
+    { cmd: "sed", desc: "stream editor for filtering and transforming text" },
+    { cmd: "awk", desc: "pattern scanning and processing language" },
+    { cmd: "cut", desc: "remove sections from each line of files" },
+    { cmd: "sort", desc: "sort lines of text files" },
+    { cmd: "uniq", desc: "report or omit repeated lines" },
+    { cmd: "wc", desc: "print newline, word, and byte counts" },
+    { cmd: "tr", desc: "translate or delete characters" },
+    { cmd: "tee", desc: "read from standard input and write to output and files" },
+    { cmd: "xargs", desc: "build and execute command lines from standard input" },
+    { cmd: "paste", desc: "merge lines of files" },
+    { cmd: "join", desc: "join lines of two files on a common field" },
+    { cmd: "split", desc: "split a file into pieces" }
+  ]},
+  { category: "File Permissions & Ownership", items: [
+    { cmd: "chmod", desc: "change file access permissions" },
+    { cmd: "chown", desc: "change file owner and group" },
+    { cmd: "chgrp", desc: "change group ownership" },
+    { cmd: "umask", desc: "set default permissions for new files" },
+    { cmd: "getfacl", desc: "get file access control lists" },
+    { cmd: "setfacl", desc: "set file access control lists" },
+    { cmd: "chattr", desc: "change file attributes on a Linux filesystem" },
+    { cmd: "lsattr", desc: "list file attributes on a Linux filesystem" }
+  ]},
+  { category: "Archiving & Compression", items: [
+    { cmd: "tar", desc: "archive files into a tarball" },
+    { cmd: "gzip", desc: "compress files using gzip" },
+    { cmd: "gunzip", desc: "decompress gzip files" },
+    { cmd: "bzip2", desc: "compress files using bzip2" },
+    { cmd: "bunzip2", desc: "decompress bzip2 files" },
+    { cmd: "xz", desc: "compress or decompress .xz files" },
+    { cmd: "zip", desc: "package and compress files into a zip archive" },
+    { cmd: "unzip", desc: "extract compressed files from a zip archive" },
+    { cmd: "7z", desc: "handle 7-zip archives" }
+  ]},
+  { category: "System Information & Hardware", items: [
+    { cmd: "uname", desc: "print system information (kernel, architecture)" },
+    { cmd: "hostname", desc: "show or set the system's host name" },
+    { cmd: "uptime", desc: "tell how long the system has been running" },
+    { cmd: "whoami", desc: "print effective userid" },
+    { cmd: "id", desc: "print real and effective user and group IDs" },
+    { cmd: "w", desc: "show who is logged on and what they are doing" },
+    { cmd: "who", desc: "show who is logged on" },
+    { cmd: "last", desc: "show listing of last logged in users" },
+    { cmd: "dmesg", desc: "print kernel ring buffer messages" },
+    { cmd: "lscpu", desc: "display information about the CPU architecture" },
+    { cmd: "lsblk", desc: "list block devices (drives and partitions)" },
+    { cmd: "lshw", desc: "list hardware configuration" },
+    { cmd: "lspci", desc: "list all PCI devices" },
+    { cmd: "lsusb", desc: "list USB devices" },
+    { cmd: "free", desc: "display amount of free and used memory" },
+    { cmd: "vmstat", desc: "report virtual memory statistics" },
+    { cmd: "iostat", desc: "report CPU and input/output statistics" },
+    { cmd: "df", desc: "report file system disk space usage" },
+    { cmd: "du", desc: "estimate file space usage" },
+    { cmd: "cal", desc: "display a calendar" },
+    { cmd: "date", desc: "print or set the system date and time" },
+    { cmd: "timedatectl", desc: "control the system time and date" }
+  ]},
+  { category: "Process Management", items: [
+    { cmd: "ps", desc: "report a snapshot of current processes" },
+    { cmd: "top", desc: "display dynamic real-time view of processes" },
+    { cmd: "htop", desc: "interactive process viewer (improved top)" },
+    { cmd: "kill", desc: "send a signal to a process" },
+    { cmd: "killall", desc: "kill processes by name" },
+    { cmd: "pkill", desc: "signal processes based on name and attributes" },
+    { cmd: "bg", desc: "resume a suspended job in the background" },
+    { cmd: "fg", desc: "bring a background job to the foreground" },
+    { cmd: "jobs", desc: "list active jobs" },
+    { cmd: "nohup", desc: "run a command immune to hangups" },
+    { cmd: "nice", desc: "run a program with modified priority" },
+    { cmd: "renice", desc: "alter priority of running processes" },
+    { cmd: "watch", desc: "execute a program periodically" },
+    { cmd: "strace", desc: "trace system calls and signals" },
+    { cmd: "lsof", desc: "list open files" }
+  ]},
+  { category: "User & Group Management", items: [
+    { cmd: "sudo", desc: "execute a command as another user" },
+    { cmd: "su", desc: "substitute user identity" },
+    { cmd: "useradd", desc: "create a new user" },
+    { cmd: "userdel", desc: "delete a user account" },
+    { cmd: "usermod", desc: "modify a user account" },
+    { cmd: "passwd", desc: "change user password" },
+    { cmd: "groupadd", desc: "create a new group" },
+    { cmd: "groupdel", desc: "delete a group" },
+    { cmd: "groupmod", desc: "modify a group" },
+    { cmd: "visudo", desc: "safely edit the sudoers file" },
+    { cmd: "chage", desc: "change user password expiry information" }
+  ]},
+  { category: "Networking", items: [
+    { cmd: "ping", desc: "send ICMP echo requests to test connectivity" },
+    { cmd: "ifconfig", desc: "configure a network interface (legacy)" },
+    { cmd: "ip", desc: "show/manipulate routing, devices, and tunnels" },
+    { cmd: "netstat", desc: "print network connections and routing tables" },
+    { cmd: "ss", desc: "dump socket statistics" },
+    { cmd: "curl", desc: "transfer data from or to a server" },
+    { cmd: "wget", desc: "non-interactive network downloader" },
+    { cmd: "ssh", desc: "OpenSSH remote login client" },
+    { cmd: "scp", desc: "secure copy (remote file copy)" },
+    { cmd: "sftp", desc: "secure file transfer program" },
+    { cmd: "rsync", desc: "fast remote and local file-copying tool" },
+    { cmd: "traceroute", desc: "print the route packets trace to a host" },
+    { cmd: "mtr", desc: "combine ping and traceroute in one tool" },
+    { cmd: "nslookup", desc: "query Internet name servers" },
+    { cmd: "dig", desc: "DNS lookup utility" },
+    { cmd: "whois", desc: "client for the whois directory service" },
+    { cmd: "nc", desc: "netcat utility for reading/writing networks" },
+    { cmd: "ufw", desc: "uncomplicated firewall management" },
+    { cmd: "iptables", desc: "administration tool for IPv4 packet filtering" },
+    { cmd: "nmcli", desc: "command-line tool for NetworkManager" },
+    { cmd: "arp", desc: "manipulate the system ARP cache" }
+  ]},
+  { category: "Disk & Filesystem Management", items: [
+    { cmd: "fdisk", desc: "manipulate disk partition table" },
+    { cmd: "parted", desc: "partition manipulation program" },
+    { cmd: "mkfs", desc: "build a Linux filesystem" },
+    { cmd: "fsck", desc: "check and repair a Linux filesystem" },
+    { cmd: "mount", desc: "mount a filesystem" },
+    { cmd: "umount", desc: "unmount a filesystem" },
+    { cmd: "dd", desc: "convert and copy a file (disk images)" },
+    { cmd: "blkid", desc: "locate/print block device attributes" },
+    { cmd: "swapon", desc: "enable devices and files for swapping" },
+    { cmd: "swapoff", desc: "disable devices and files for swapping" },
+    { cmd: "hdparm", desc: "get/set SATA/IDE device parameters" }
+  ]},
+  { category: "Package Management", items: [
+    { cmd: "apt", desc: "package manager for Debian/Ubuntu" },
+    { cmd: "apt-get", desc: "APT package handling utility" },
+    { cmd: "dpkg", desc: "package manager for Debian (.deb)" },
+    { cmd: "yum", desc: "package manager for older RHEL/CentOS" },
+    { cmd: "dnf", desc: "package manager for Fedora and modern RHEL" },
+    { cmd: "rpm", desc: "RPM package manager (.rpm)" },
+    { cmd: "pacman", desc: "package manager for Arch Linux" },
+    { cmd: "zypper", desc: "package manager for openSUSE" },
+    { cmd: "snap", desc: "install and manage snap packages" },
+    { cmd: "flatpak", desc: "manage flatpak applications" }
+  ]},
+  { category: "Services & Boot Management", items: [
+    { cmd: "systemctl", desc: "control the systemd system and service manager" },
+    { cmd: "journalctl", desc: "query the systemd journal logs" },
+    { cmd: "service", desc: "run a System V init script" },
+    { cmd: "reboot", desc: "reboot the system" },
+    { cmd: "shutdown", desc: "halt, power-off, or reboot the machine" },
+    { cmd: "poweroff", desc: "power-off the system" },
+    { cmd: "init", desc: "process control initialization" },
+    { cmd: "crontab", desc: "maintain crontab files for scheduled tasks" },
+    { cmd: "at", desc: "queue jobs for later execution" }
+  ]},
+  { category: "Shell & Built-ins", items: [
+    { cmd: "echo", desc: "display a line of text" },
+    { cmd: "printf", desc: "format and print data" },
+    { cmd: "alias", desc: "create an alias for a command" },
+    { cmd: "unalias", desc: "remove an alias" },
+    { cmd: "history", desc: "display command history" },
+    { cmd: "export", desc: "set an environment variable" },
+    { cmd: "env", desc: "run a program in a modified environment" },
+    { cmd: "printenv", desc: "print all or part of the environment" },
+    { cmd: "source", desc: "execute commands from a file" },
+    { cmd: "man", desc: "display the manual page for a command" },
+    { cmd: "help", desc: "display information about shell built-ins" },
+    { cmd: "whatis", desc: "display one-line manual descriptions" },
+    { cmd: "which", desc: "locate a command executable" },
+    { cmd: "whereis", desc: "locate binary, source, and man page" },
+    { cmd: "type", desc: "describe how a command is interpreted" },
+    { cmd: "clear", desc: "clear the terminal screen" },
+    { cmd: "exit", desc: "exit the shell" }
+  ]}
+];
+
+const CMD_DESC_MAP = {};
+const ALL_CMD_NAMES = [];
+COMMAND_REF.forEach(cat => {
+  cat.items.forEach(item => {
+    CMD_DESC_MAP[item.cmd] = item.desc;
+    ALL_CMD_NAMES.push(item.cmd);
+  });
+});

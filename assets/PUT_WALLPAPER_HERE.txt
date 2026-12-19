@@ -1,0 +1,1 @@
+Optional: put a wallpaper here named custginux-wallpaper.jpg (a gradient is used if it is missing)

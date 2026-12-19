@@ -1,0 +1,1 @@
+Put your Linux Mint Cinnamon ISO in this folder and name it: linuxmint-cinnamon.iso

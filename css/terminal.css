@@ -1,0 +1,395 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+html, body {
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  background-color: #000000;
+  color: #ffffff;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+#terminal {
+  margin-left: 44px;
+  width: calc(100vw - 44px);
+  height: 100vh;
+  height: 100dvh;
+  padding: 12px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  background-color: #000000;
+  color: #ffffff;
+  cursor: text;
+  white-space: normal;
+  word-break: break-word;
+}
+
+#terminal::-webkit-scrollbar {
+  width: 6px;
+}
+#terminal::-webkit-scrollbar-track {
+  background: #000000;
+}
+#terminal::-webkit-scrollbar-thumb {
+  background: #333333;
+}
+
+.line {
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+#prompt-row {
+  display: flex;
+  align-items: baseline;
+  width: 100%;
+  white-space: pre;
+}
+
+#prompt-prefix {
+  white-space: pre;
+  flex-shrink: 0;
+}
+
+#input-wrap {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+#input-display {
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+#cursor {
+  display: inline-block;
+  width: 8px;
+  height: 1.15em;
+  background-color: #ffffff;
+  vertical-align: text-bottom;
+  animation: blink 1s step-end infinite;
+}
+
+@keyframes blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+#terminal-input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  background: transparent;
+  color: transparent;
+  border: none;
+  outline: none;
+  caret-color: transparent;
+  font: inherit;
+}
+
+/* Full-screen plain B&W overlay for nano/vim/vi and run iso */
+#overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: #000000;
+  color: #ffffff;
+  font: inherit;
+  padding: 12px;
+  overflow: hidden;
+  flex-direction: column;
+  z-index: 10;
+}
+
+#overlay.active {
+  display: flex;
+}
+
+#editor-text {
+  flex: 1;
+  width: 100%;
+  background-color: #000000;
+  color: #ffffff;
+  border: none;
+  outline: none;
+  resize: none;
+  font: inherit;
+  line-height: 1.4;
+  padding: 8px 0;
+}
+
+.iso-item {
+  cursor: pointer;
+  white-space: pre;
+}
+
+.iso-item.selected {
+  background-color: #ffffff;
+  color: #000000;
+}
+
+#local-iso-input {
+  display: none;
+}
+
+/* Full-screen bootcustginux OS view */
+#custginux-os {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  overflow: hidden;
+  background-color: #000000;
+}
+
+#custginux-os.active {
+  display: block;
+}
+
+#custginux-wallpaper {
+  position: absolute;
+  inset: 0;
+  background-image: var(--custginux-wallpaper-url, url("../assets/custginux-wallpaper.jpg")), linear-gradient(135deg, #1b2a49 0%, #3a1c71 50%, #d76d77 100%);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  filter: blur(4px);
+  transform: scale(1.04);
+}
+
+#custginux-dock {
+  position: fixed;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 18px;
+  height: 64px;
+  min-width: 240px;
+  padding: 0 20px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.28);
+}
+
+/* Sidebar (icon width) */
+#sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 44px;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background-color: #000000;
+  border-right: 1px solid #2a2a2a;
+}
+
+.side-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.side-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  background: transparent;
+  border: none;
+  border-left: 2px solid transparent;
+  color: #777777;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.side-btn:hover {
+  color: #ffffff;
+}
+
+.side-btn.active {
+  color: #ffffff;
+  border-left-color: #ffffff;
+}
+
+.side-btn:focus-visible {
+  outline: 1px solid #ffffff;
+  outline-offset: -3px;
+}
+
+#side-panel {
+  position: fixed;
+  top: 0;
+  left: 44px;
+  bottom: 0;
+  width: 360px;
+  max-width: calc(100vw - 44px);
+  z-index: 6;
+  background-color: #000000;
+  border-right: 1px solid #2a2a2a;
+  display: flex;
+  flex-direction: column;
+}
+
+#side-panel[hidden] {
+  display: none;
+}
+
+#panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 44px;
+  padding: 0 12px;
+  border-bottom: 1px solid #2a2a2a;
+  color: #aaaaaa;
+  text-transform: lowercase;
+}
+
+#panel-close {
+  background: transparent;
+  border: none;
+  color: #777777;
+  font: inherit;
+  cursor: pointer;
+  padding: 4px 6px;
+}
+
+#panel-close:hover {
+  color: #ffffff;
+}
+
+#panel-body {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+#panel-body::-webkit-scrollbar {
+  width: 6px;
+}
+#panel-body::-webkit-scrollbar-track {
+  background: #000000;
+}
+#panel-body::-webkit-scrollbar-thumb {
+  background: #333333;
+}
+
+.panel-note {
+  padding: 12px;
+  color: #777777;
+  white-space: pre-wrap;
+}
+
+.file-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 3px 12px;
+  white-space: pre;
+  color: #cccccc;
+}
+
+.file-row.dir {
+  color: #ffffff;
+}
+
+.file-row .size {
+  color: #666666;
+  flex-shrink: 0;
+}
+
+.file-row .fname {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.commit {
+  display: flex;
+  gap: 10px;
+  padding: 10px 12px;
+  border-bottom: 1px solid #161616;
+  color: inherit;
+  text-decoration: none;
+}
+
+.commit:hover {
+  background-color: #0e0e0e;
+}
+
+.commit .pfp {
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  background-color: #1a1a1a;
+  color: #aaaaaa;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  object-fit: cover;
+}
+
+.commit .meta {
+  min-width: 0;
+  flex: 1;
+}
+
+.commit .who {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  color: #ffffff;
+}
+
+.commit .when {
+  color: #666666;
+  flex-shrink: 0;
+}
+
+.commit .msg {
+  color: #bbbbbb;
+  word-break: break-word;
+  margin-top: 2px;
+}
+
+.commit .sha {
+  color: #555555;
+  margin-top: 2px;
+}
+
+.panel-refresh {
+  display: block;
+  width: 100%;
+  padding: 8px 12px;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid #161616;
+  color: #777777;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.panel-refresh:hover {
+  color: #ffffff;
+}
